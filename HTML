@@ -1,0 +1,137 @@
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Справочник главных CSS-слов</title>
+<style>
+  /* ===== display: block ===== */
+  /* display управляет тем, как элемент занимает место.
+     block — элемент растягивается на всю ширину и каждый начинается с новой строки */
+  .block-demo {
+    display: block;
+    background: #e3f2fd;      /* background: color — цвет фона */
+    border: 3px dashed #1565c0; /* border: width, style, color — толщина, стиль, цвет рамки */
+    width: 100%;               /* width — ширина элемента */
+    height: 60px;              /* height — высота элемента */
+    margin: 10px auto;         /* margin — внешний отступ; auto по бокам центрирует элемент */
+    padding: 20px;             /* padding — внутренний отступ: зазор между рамкой и текстом */
+    text-align: center;        /* text-align — выравнивание текста внутри блока */
+    font-size: 20px;           /* font-size — размер шрифта */
+    font-weight: bold;         /* font-weight — жирность шрифта (bold = жирный) */
+    color: #0d47a1;
+    box-sizing: border-box;    /* чтобы padding не увеличивал ширину */
+  }
+
+  /* ===== margin: auto — центрирование ===== */
+  .center-demo {
+    display: block;
+    width: 300px;
+    height: 80px;
+    margin: 20px auto;         /* auto слева и справа = элемент по центру */
+    padding: 10px;
+    background: #fff3e0;
+    border: 2px solid #e65100;
+    text-align: center;
+    font-size: 16px;
+    color: #e65100;
+  }
+
+  /* ===== разница margin и padding наглядно ===== */
+  .box-margin {               /* margin — отступ СНАРУЖИ (до соседних элементов) */
+    margin: 40px;
+    background: #e8f5e9;
+    border: 2px solid #2e7d32;
+  }
+  .box-padding {              /* padding — отступ ВНУТРИ (между рамкой и содержимым) */
+    padding: 40px;
+    background: #fce4ec;
+    border: 2px solid #c2185b;
+    text-align: center;
+  }
+  .compare { width: 300px; color: #333; font-size: 15px; }
+
+  /* ===== border: width, style, color ===== */
+  .border-solid   { border: 4px solid #673ab7; }
+  .border-dashed  { border: 4px dashed #673ab7; }
+  .border-dotted  { border: 4px dotted #673ab7; }
+  .border-demo {
+    display: inline-block;
+    padding: 15px 30px;
+    margin: 5px;
+    font-size: 16px;
+  }
+
+  /* ===== text-align: варианты выравнивания ===== */
+  .align-left   { text-align: left; }
+  .align-center { text-align: center; }
+  .align-right  { text-align: right; }
+
+  /* ===== font-size и font-weight ===== */
+  .thin  { font-weight: 300; }   /* тонкий */
+  .bold  { font-weight: 700; }   /* жирный */
+  .black { font-weight: 900; }   /* самый жирный */
+  .size-demo p { font-size: 14px; margin: 4px; }
+
+  /* Общий вид страницы */
+  body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #fafafa;
+  }
+  h1 { font-size: 28px; font-weight: bold; text-align: center; }
+  h2 { font-size: 22px; border-bottom: 2px solid #ccc; padding-bottom: 6px; }
+  .note { font-size: 14px; color: #777; font-weight: normal; }
+  code { background: #eee; padding: 2px 6px; border-radius: 4px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>Главные слова CSS на живых примерах</h1>
+<p class="note">Каждый блок — свойство в действии. Рядом код и объяснение.</p>
+
+<h2>display: block</h2>
+<div class="block-demo">Я — display: block</div>
+<div class="block-demo">И я — display: block, поэтому я на новой строке</div>
+<p class="note"><code>display: block</code> — элемент занимает всю ширину и начинается с новой строки. Соседние строчные элементы (span, a) — наоборот, встают в строку.</p>
+
+<h2>margin и padding</h2>
+<div class="compare box-margin">margin: 40px — отступ снаружи, рамка далеко от соседей</div>
+<div class="compare box-padding">padding: 40px — отступ внутри, текст далеко от рамки</div>
+<div class="center-demo">margin: 20px auto — я отцентрирован по горизонтали</div>
+<p class="note"><code>margin</code> — внешние отступы (до соседних элементов), <code>padding</code> — внутренние (между рамкой и текстом). <code>margin: auto</code> по бокам центрирует элемент с заданной шириной.</p>
+
+<h2>width и height</h2>
+<div class="block-demo" style="width: 200px; height: 100px;">width: 200px; height: 100px</div>
+<p class="note"><code>width</code> и <code>height</code> задают размеры. <code>width: 100%</code> — вся доступная ширина, <code>auto</code> — браузер сам решает.</p>
+
+<h2>background: color</h2>
+<div class="block-demo" style="background: #ffebee; border-color: #c62828; color: #c62828;">background: #ffebee — фоновый цвет</div>
+<p class="note"><code>background</code> — фон: цвет (<code>background: red</code> или код <code>#ffebee</code>), картинка, градиент.</p>
+
+<h2>border: width, style, color</h2>
+<span class="border-demo border-solid">4px solid</span>
+<span class="border-demo border-dashed">4px dashed</span>
+<span class="border-demo border-dotted">4px dotted</span>
+<p class="note"><code>border</code> — рамка. Три части: <b>толщина</b> (4px), <b>стиль</b> (solid сплошная, dashed пунктир, dotted точками), <b>цвет</b> (#673ab7).</p>
+
+<h2>color, font-size, font-weight</h2>
+<div class="size-demo">
+  <p style="color: #e91e63;">color: #e91e63 — цвет текста</p>
+  <p style="font-size: 10px;">font-size: 10px — маленький</p>
+  <p style="font-size: 24px;">font-size: 24px — крупный</p>
+  <p class="thin">font-weight: 300 — тонкий</p>
+  <p class="bold">font-weight: 700 — жирный</p>
+  <p class="black">font-weight: 900 — очень жирный</p>
+</div>
+<p class="note"><code>color</code> — цвет текста, <code>font-size</code> — размер шрифта (px, em, rem), <code>font-weight</code> — жирность (от 100 до 900 или normal / bold).</p>
+
+<h2>text-align</h2>
+<div class="block-demo align-left">text-align: left — по левому краю</div>
+<div class="block-demo align-center">text-align: center — по центру</div>
+<div class="block-demo align-right">text-align: right — по правому краю</div>
+<p class="note"><code>text-align</code> — выравнивание текста внутри блока: <code>left</code>, <code>center</code>, <code>right</code>.</p>
+
+</body>
+</html>
